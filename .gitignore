@@ -1,0 +1,7 @@
+.env
+node_modules/
+target/
+.DS_Store
+.venv/
+.idea/
+http-client.env.json
