@@ -321,70 +321,98 @@ leadForm?.addEventListener('submit', (e) => {
 //   animate();
 // })();
 
-(function init3dBackground() {
+(function initDataNetwork() {
   const canvas = document.getElementById('bg-canvas');
-  if (!canvas || typeof THREE === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, .1, 100);
-  camera.position.set(0, .1, 6.4);
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
-  renderer.setSize(innerWidth, innerHeight);
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = canvas.getContext('2d');
+  const colors = ['37,99,235', '13,148,136', '124,58,237'];
+  let w, h, nodes = [], packets = [];
+  const pointer = { x: -999, y: -999 };
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.round(Math.min(70, (w * h) / 22000));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25,
+      r: 1.6 + Math.random() * 2.2, c: colors[Math.floor(Math.random() * colors.length)]
+    }));
+  }
+  addEventListener('resize', resize);
+  addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+  resize();
+  const LINK = 150;
+  function frame() {
+    ctx.clearRect(0, 0, w, h);
+    for (const n of nodes) {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > w) n.vx *= -1;
+      if (n.y < 0 || n.y > h) n.vy *= -1;
+    }
+    for (let i = 0; i < nodes.length; i += 1) {
+      for (let k = i + 1; k < nodes.length; k += 1) {
+        const a = nodes[i], b = nodes[k];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < LINK) {
+          ctx.strokeStyle = `rgba(${a.c},${(1 - d / LINK) * .22})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          if (packets.length < 26 && Math.random() < .0009) packets.push({ a, b, t: 0 });
+        }
+      }
+      const n = nodes[i];
+      const pd = Math.hypot(n.x - pointer.x, n.y - pointer.y);
+      if (pd < 180) {
+        ctx.strokeStyle = `rgba(${n.c},${(1 - pd / 180) * .35})`;
+        ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(pointer.x, pointer.y); ctx.stroke();
+      }
+    }
+    for (const n of nodes) {
+      ctx.fillStyle = `rgba(${n.c},.55)`;
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+    }
+    packets = packets.filter((p) => p.t <= 1);
+    for (const p of packets) {
+      p.t += .012;
+      const x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
+      ctx.fillStyle = `rgba(${p.a.c},.9)`;
+      ctx.shadowColor = `rgba(${p.a.c},.8)`; ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.arc(x, y, 2.4, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
 
-  const group = new THREE.Group();
-  const material = new THREE.LineBasicMaterial({ color: 0xf4c95d, transparent: true, opacity: .34 });
-  for (let i = 0; i < 5; i += 1) {
-    const geometry = new THREE.IcosahedronGeometry(1.2 + i * .22, 1);
-    const wire = new THREE.LineSegments(new THREE.EdgesGeometry(geometry), material.clone());
-    wire.material.opacity = .34 - i * .035;
-    wire.material.color.setHex(i % 2 ? 0xe8a93a : 0xffd978);
-    wire.rotation.set(i * .4, i * .7, i * .2);
-    group.add(wire);
-  }
-  const particlePositions = new Float32Array(720);
-  for (let i = 0; i < particlePositions.length; i += 3) {
-    particlePositions[i] = (Math.random() - .5) * 5.4;
-    particlePositions[i + 1] = (Math.random() - .5) * 4.2;
-    particlePositions[i + 2] = (Math.random() - .5) * 2.2;
-  }
-  const particleGeometry = new THREE.BufferGeometry();
-  particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
-  group.add(new THREE.Points(particleGeometry, new THREE.PointsMaterial({ color: 0xf4c95d, size: .022, transparent: true, opacity: .52, depthWrite: false })));
-  const sparkPositions = new Float32Array(180);
-  for (let i = 0; i < sparkPositions.length; i += 3) {
-    sparkPositions[i] = (Math.random() - .5) * 5.2;
-    sparkPositions[i + 1] = (Math.random() - .5) * 4;
-    sparkPositions[i + 2] = (Math.random() - .5) * 2;
-  }
-  const sparkGeometry = new THREE.BufferGeometry();
-  sparkGeometry.setAttribute('position', new THREE.BufferAttribute(sparkPositions, 3));
-  const sparkMaterial = new THREE.PointsMaterial({ color: 0xffe8a3, size: .038, transparent: true, opacity: .62, depthWrite: false });
-  group.add(new THREE.Points(sparkGeometry, sparkMaterial));
-  group.position.set(1.35, .05, 0);
-  scene.add(group);
+// Highlight the nav link for the section in view
+(function initActiveNav() {
+  const navLinks = [...document.querySelectorAll('.side__nav a')];
+  const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${entry.target.id}`));
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach((s) => io.observe(s));
+  navLinks.forEach((a) => a.addEventListener('click', () => {
+    const list = document.getElementById('nav-links');
+    const btn = document.querySelector('.nav__toggle');
+    if (list && list.classList.contains('is-open')) { list.classList.remove('is-open'); btn?.setAttribute('aria-expanded', 'false'); }
+  }));
+})();
 
-  const pointer = { x: 0, y: 0 };
-  let scrollRotation = -.45;
-  addEventListener('pointermove', (event) => {
-    pointer.x = (event.clientX / innerWidth - .5) * 2;
-    pointer.y = (event.clientY / innerHeight - .5) * 2;
-  }, { passive: true });
-  addEventListener('scroll', () => { scrollRotation = -.45 + scrollY * .0028; }, { passive: true });
-  addEventListener('resize', () => {
-    camera.aspect = innerWidth / innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(innerWidth, innerHeight);
-  });
-  const clock = new THREE.Clock();
-  function animate() {
-    requestAnimationFrame(animate);
-    const time = clock.getElapsedTime();
-    group.rotation.y += (scrollRotation - group.rotation.y) * .035;
-    group.rotation.x += (pointer.y * .1 - group.rotation.x) * .02;
-    group.position.x += (1.35 + pointer.x * .22 - group.position.x) * .018;
-    group.position.y = .05 + Math.sin(time * .5) * .07;
-    sparkMaterial.opacity = .48 + Math.sin(time * 2.2) * .16;
-    renderer.render(scene, camera);
-  }
-  animate();
+// Filter project case studies
+(function initFilters() {
+  const buttons = document.querySelectorAll('.filter');
+  const cases = document.querySelectorAll('.case');
+  buttons.forEach((btn) => btn.addEventListener('click', () => {
+    buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+    const f = btn.dataset.filter;
+    cases.forEach((c) => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.type !== f));
+  }));
 })();

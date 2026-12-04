@@ -8,210 +8,205 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
-<canvas id="bg-canvas" class="background-canvas"></canvas>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<canvas id="bg-canvas" class="background-canvas" aria-hidden="true"></canvas>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
-    <nav class="nav" aria-label="Primary">
-        <a class="brand" href="#top">Laxmi Sahithi Nagarapu</a>
-        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-        <div id="nav-links" class="nav__links">
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#contact">Contact</a>
+<div class="layout">
+    <header class="side">
+        <div class="side__top">
+            <div class="side__bar">
+                <a class="side__name" href="#top">Laxmi Sahithi Nagarapu</a>
+                <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+            </div>
+            <p class="side__role">Data Engineer</p>
+            <p class="side__tag">I build batch and real-time pipelines that move healthcare and financial data into warehouses people can trust.</p>
+            <nav id="nav-links" class="side__nav" aria-label="Primary">
+                <a href="#about"><span></span>About</a>
+                <a href="#experience"><span></span>Experience</a>
+                <a href="#work"><span></span>Work</a>
+                <a href="#skills"><span></span>Skills</a>
+                <a href="#contact"><span></span>Contact</a>
+            </nav>
         </div>
-    </nav>
-</header>
+        <div class="side__foot">
+            <p class="status"><span class="status-dot"></span> Open to data engineering roles · Dallas, TX</p>
+            <div class="side__links">
+                <a href="https://github.com/LaxmiSahithiNagarapu" target="_blank" rel="noopener">GitHub ↗</a>
+                <a href="mailto:laxmisahithinagarapu@gmail.com">Email</a>
+                <a href="Sahithi_Nagarapu_Data_Engineer_Resume.docx" download>Resume ↓</a>
+            </div>
+        </div>
+    </header>
 
-<main id="main">
-    <section id="top" class="hero section">
-        <div class="container hero__grid">
-            <div>
-                <p class="eyebrow"><span class="status-dot"></span> Data Engineer · Dallas, TX</p>
-                <h1 class="hero__title">Building <span class="accent">data pipelines</span> teams can rely on.</h1>
-                <p class="hero__subtitle">Data Engineer with 2+ years of experience building batch and real-time pipelines on Azure (Data Factory, Databricks, Synapse) and Snowflake, using Spark, Kafka, Airflow and Java. I've worked with healthcare and financial data.</p>
-                <div class="hero__cta">
-                    <a class="btn btn--primary" href="#projects">See my work <span>↗</span></a>
-                    <a class="btn btn--ghost" href="#contact">Contact me</a>
+    <main id="main" class="content">
+        <section id="top" class="hero">
+            <h1 class="hero__title">Building <span class="accent">data pipelines</span> teams can rely on.</h1>
+            <p class="hero__subtitle">2+ years building ETL and streaming pipelines on Azure (Data Factory, Databricks, Synapse) and Snowflake, using Spark, Kafka, Airflow and Java.</p>
+            <div class="hero__cta">
+                <a class="btn btn--primary" href="#work">See my work <span>↗</span></a>
+                <a class="btn btn--ghost" href="Sahithi_Nagarapu_Data_Engineer_Resume.docx" download>Download resume</a>
+            </div>
+
+            <div class="pipeline pipeline--hero" aria-hidden="true" data-reveal>
+                <div class="pipeline__title"><span>claims_daily_load</span><b>● running</b></div>
+                <div class="pipeline__stages">
+                    <div class="stage"><i>01</i><div><strong>Ingest</strong><small>Kafka · Oracle · SFTP</small></div></div>
+                    <div class="stage"><i>02</i><div><strong>Transform</strong><small>Spark · Databricks</small></div></div>
+                    <div class="stage"><i>03</i><div><strong>Warehouse</strong><small>Synapse · Snowflake</small></div></div>
+                    <div class="stage"><i>04</i><div><strong>Report</strong><small>Power BI</small></div></div>
                 </div>
-                <div class="hero__links">
-                    <a href="https://github.com/LaxmiSahithiNagarapu" target="_blank" rel="noopener">GitHub ↗</a>
-                    <a href="Sahithi_Nagarapu_Data_Engineer_Resume.docx" target="_blank" rel="noopener" download>Download resume ↓</a>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <h2 class="section__label">About</h2>
+            <div class="about" data-reveal>
+                <div>
+                    <p>I'm a Data Engineer focused on the parts of data work teams depend on: data that arrives on time, numbers that are right, and cloud costs that stay sensible. Most of my work is ETL on Azure Data Factory and Databricks, warehousing in Synapse and Snowflake, and streaming with Kafka and Spark.</p>
+                    <p>I also write Java when a pipeline needs it, from Kafka producers and consumers to Spring Boot APIs. Before that, I studied Data Science at the University of North Texas.</p>
                 </div>
+                <dl class="facts">
+                    <div><dt>Based in</dt><dd>Dallas, TX</dd></div>
+                    <div><dt>Education</dt><dd>M.S. Data Science, UNT</dd></div>
+                    <div><dt>Domains</dt><dd>Healthcare, Fintech</dd></div>
+                    <div><dt>Core stack</dt><dd>Azure, Spark, Kafka, Snowflake</dd></div>
+                </dl>
             </div>
-            <div class="hero__visual" aria-label="Interactive 3D abstract sculpture">
-                <div class="visual__line visual__line--one"></div>
-                <div class="visual__line visual__line--two"></div>
+        </section>
+
+        <section id="experience" class="section">
+            <h2 class="section__label">Experience</h2>
+            <ol class="jobs">
+                <li class="job" data-reveal>
+                    <div class="job__when">Current</div>
+                    <div>
+                        <h3>Data Engineer · <span>Elevance Health</span></h3>
+                        <p class="job__via">via Raven Software Solutions · Dallas, TX</p>
+                        <p>Maintain Azure Data Factory and Databricks pipelines that load member, claims and provider data into Azure Data Lake and Synapse. Write Kafka producers and consumers in Java, and Spring Boot APIs for member eligibility lookups.</p>
+                        <ul class="tags"><li>Azure Data Factory</li><li>Databricks</li><li>Synapse</li><li>Kafka</li><li>Java</li><li>Spring Boot</li></ul>
+                    </div>
+                </li>
+                <li class="job" data-reveal>
+                    <div class="job__when">Previous</div>
+                    <div>
+                        <h3>Data Engineer · <span>Intuit</span></h3>
+                        <p class="job__via">via Raven Software Solutions · San Diego, CA</p>
+                        <p>Scheduled Airflow DAGs for financial transaction data, tuned Spark jobs on Databricks for tax season, cut Snowflake compute cost and streamed payment events into Amazon S3.</p>
+                        <ul class="tags"><li>Airflow</li><li>Databricks</li><li>Snowflake</li><li>Spark Structured Streaming</li><li>Amazon S3</li></ul>
+                    </div>
+                </li>
+                <li class="job" data-reveal>
+                    <div class="job__when">May 2023</div>
+                    <div>
+                        <h3>M.S. Data Science · <span>University of North Texas</span></h3>
+                        <p class="job__via">Denton, TX</p>
+                        <p>Coursework in big data, data modeling, data mining, machine learning and data visualization.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <section id="work" class="section">
+            <h2 class="section__label">Selected work</h2>
+            <div class="filters" role="group" aria-label="Filter projects">
+                <button class="filter is-active" type="button" data-filter="all">All</button>
+                <button class="filter" type="button" data-filter="professional">Professional</button>
+                <button class="filter" type="button" data-filter="academic">Academic</button>
             </div>
-        </div>
-        <div class="hero__scroll">Scroll to explore <span>↓</span></div>
-    </section>
+            <p class="note">Client work is described at a high level to respect confidentiality.</p>
 
-    <section class="signal-strip" aria-label="Profile highlights">
-        <div class="container signal-strip__grid">
-            <div><strong>2+</strong><span>years in data engineering</span></div>
-            <div><strong>Azure</strong><span>Data Factory · Databricks · Synapse · Snowflake</span></div>
-            <div><strong>Streaming</strong><span>Kafka · Spark · Java</span></div>
-        </div>
-    </section>
-
-    <section id="about" class="section">
-        <div class="container">
-            <div class="section-kicker">01 — Profile</div><h2>A bit about me.</h2>
-            <p>I'm a Data Engineer with 2+ years of experience moving and shaping data for healthcare and financial clients. Most of my work is ETL on Azure Data Factory and Databricks, warehousing in Synapse and Snowflake, and streaming with Kafka and Spark.</p>
-            <p>I also write Java: Kafka producers and consumers, Spring Boot APIs and MapReduce jobs. I hold a Master's in Data Science from the University of North Texas.</p>
-            <div class="principles-grid">
-                <article class="principle" data-reveal><span>01</span><h3>Data people can trust</h3><p>Pipelines with checks along the way, so reports are right the first time.</p></article>
-                <article class="principle" data-reveal><span>02</span><h3>Jobs that recover</h3><p>Scheduled, monitored and retried, so a failed run doesn't become a missed report.</p></article>
-                <article class="principle" data-reveal><span>03</span><h3>Cost-aware by habit</h3><p>Right-sized compute and tuned Spark jobs, so speed doesn't come with a surprise bill.</p></article>
-            </div>
-        </div>
-    </section>
-
-    <section id="experience" class="section section--alt">
-        <div class="container">
-            <div class="section-kicker">01.5 — Experience</div><h2>Professional experience.</h2>
-            <div class="timeline">
-                <article class="timeline__item" data-reveal><div class="timeline__date">Current role</div><div><h3>Data Engineer · Elevance Health (via Raven Software Solutions)</h3><p>Maintaining Azure Data Factory and Databricks pipelines for member, claims and provider data, plus Kafka and Spring Boot services in Java.</p></div></article>
-                <article class="timeline__item" data-reveal><div class="timeline__date">Previous role</div><div><h3>Data Engineer · Intuit (via Raven Software Solutions)</h3><p>Scheduled Airflow DAGs, tuned Databricks Spark jobs, cut Snowflake costs and streamed payment events into Amazon S3.</p></div></article>
-                <article class="timeline__item" data-reveal><div class="timeline__date">Education</div><div><h3>M.S. in Data Science · University of North Texas</h3><p>Coursework in big data, data modeling, data mining, machine learning and data visualization.</p></div></article>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects" class="section section--alt">
-        <div class="container">
-            <div class="section-kicker">02 — Selected work</div><h2>Selected work.</h2>
-            <p class="muted">Client projects are described at a high level to respect confidentiality.</p>
-            <div class="grid project-grid">
-                <article class="card project" data-reveal>
-                    <div class="project__index">01 / Professional</div><h3>Healthcare claims pipelines</h3>
-                    <p class="muted">Maintain 15 batch ETL pipelines in Azure Data Factory and Databricks that load about 50 GB of member, claims and provider data a day into Azure Data Lake and Synapse. Also write Java Kafka producers and consumers handling around 5K claim events a minute, and Spring Boot APIs for member eligibility lookups.</p>
-                    <ul class="tags">
-                        <li>Azure Data Factory</li>
-                        <li>Databricks</li>
-                        <li>PySpark</li>
-                        <li>Synapse</li>
-                        <li>Kafka</li>
-                        <li>Java</li>
-                        <li>Spring Boot</li>
-                        <li>Informatica IICS</li>
-                    </ul>
+            <div class="cases">
+                <article class="case" data-type="professional" data-reveal>
+                    <div class="case__head"><span class="case__num">01</span><span class="case__type">Professional · Healthcare</span></div>
+                    <h3>Healthcare claims pipelines</h3>
+                    <dl class="case__meta">
+                        <div><dt>Context</dt><dd>Member, claims and provider data from several source systems</dd></div>
+                        <div><dt>Role</dt><dd>Data Engineer</dd></div>
+                        <div><dt>Outcome</dt><dd>15 daily pipelines loading about 50 GB a day; ~5K claim events a minute streamed</dd></div>
+                    </dl>
+                    <ol class="flow"><li>Oracle · SQL Server · SFTP</li><li>Data Factory + Databricks</li><li>Data Lake → Synapse</li><li>Claims & Medicare reports</li></ol>
+                    <ul class="tags"><li>Azure Data Factory</li><li>PySpark</li><li>Synapse</li><li>Kafka</li><li>Java</li><li>Informatica IICS</li></ul>
                 </article>
 
-                <article class="card project" data-reveal>
-                    <div class="project__index">02 / Professional</div><h3>Financial data platform</h3>
-                    <p class="muted">Scheduled Airflow DAGs for financial transaction ingestion and reporting. Tuned Spark SQL and Scala jobs on Databricks, cutting tax-season runtimes by 25%, and cut Snowflake compute cost by about 15% by resizing warehouses. Moved Kafka payment events into Amazon S3 with Spark Structured Streaming.</p>
-                    <ul class="tags">
-                        <li>Airflow</li>
-                        <li>Databricks</li>
-                        <li>Snowflake</li>
-                        <li>Spark Structured Streaming</li>
-                        <li>Scala</li>
-                        <li>Amazon S3</li>
-                        <li>Power BI</li>
-                    </ul>
+                <article class="case" data-type="professional" data-reveal>
+                    <div class="case__head"><span class="case__num">02</span><span class="case__type">Professional · Fintech</span></div>
+                    <h3>Financial data platform</h3>
+                    <dl class="case__meta">
+                        <div><dt>Context</dt><dd>Transaction and payment data with heavy tax-season peaks</dd></div>
+                        <div><dt>Role</dt><dd>Data Engineer</dd></div>
+                        <div><dt>Outcome</dt><dd>25% faster tax-season Spark jobs; ~15% lower Snowflake compute cost</dd></div>
+                    </dl>
+                    <ol class="flow"><li>Kafka payment events</li><li>Structured Streaming</li><li>Amazon S3 + Snowflake</li><li>Power BI dashboards</li></ol>
+                    <ul class="tags"><li>Airflow</li><li>Databricks</li><li>Scala</li><li>Snowflake</li><li>Amazon S3</li><li>Power BI</li></ul>
                 </article>
 
-                <article class="card project" data-reveal>
-                    <div class="project__index">03 / Academic</div><h3>Loan fraud detection</h3>
-                    <p class="muted">Trained a Naïve Bayes model on applicant income and background data to flag fraudulent loan applications. K-fold cross-validation raised accuracy from 71.1% to 82.9%.</p>
-                    <ul class="tags">
-                        <li>Python</li>
-                        <li>Scikit-learn</li>
-                        <li>Naïve Bayes</li>
-                        <li>Cross-validation</li>
-                    </ul>
+                <article class="case" data-type="academic" data-reveal>
+                    <div class="case__head"><span class="case__num">03</span><span class="case__type">Academic · ML</span></div>
+                    <h3>Loan fraud detection</h3>
+                    <dl class="case__meta">
+                        <div><dt>Question</dt><dd>Can applicant income and background flag fraudulent loan applications?</dd></div>
+                        <div><dt>Method</dt><dd>Naïve Bayes with K-fold cross-validation</dd></div>
+                        <div><dt>Outcome</dt><dd>Accuracy up from 71.1% to 82.9%</dd></div>
+                    </dl>
+                    <ul class="tags"><li>Python</li><li>Scikit-learn</li><li>Naïve Bayes</li></ul>
+                </article>
+
+                <article class="case" data-type="academic" data-reveal>
+                    <div class="case__head"><span class="case__num">04</span><span class="case__type">Academic · NLP</span></div>
+                    <h3>Enron email topic analysis</h3>
+                    <dl class="case__meta">
+                        <div><dt>Question</dt><dd>What were people writing about as Enron collapsed?</dd></div>
+                        <div><dt>Method</dt><dd>Cleaned and lemmatized emails from the 500K+ message corpus; BERTopic and KeyBERT</dd></div>
+                        <div><dt>Outcome</dt><dd>Top topics and 40 keywords, surfacing suspicious themes</dd></div>
+                    </dl>
+                    <ul class="tags"><li>Python</li><li>NLP</li><li>BERTopic</li><li>KeyBERT</li></ul>
+                </article>
+
+                <article class="case" data-type="academic" data-reveal>
+                    <div class="case__head"><span class="case__num">05</span><span class="case__type">Academic · Prediction</span></div>
+                    <h3>Crime analysis and prediction, Denton</h3>
+                    <dl class="case__meta">
+                        <div><dt>Question</dt><dd>Which patterns in 15 years of city crime data help forecast activity?</dd></div>
+                        <div><dt>Method</dt><dd>Compared Logistic Regression, Decision Tree, Naïve Bayes, KNN and Random Forest</dd></div>
+                        <div><dt>Outcome</dt><dd>Best model reached 80% accuracy</dd></div>
+                    </dl>
+                    <ul class="tags"><li>Python</li><li>Scikit-learn</li><li>Pandas</li></ul>
                 </article>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="skills" class="section">
-        <div class="container">
-            <div class="section-kicker">03 — Capabilities</div><h2>Technical skills.</h2>
-            <div class="grid grid--2">
-                <div class="card">
-                    <h3>Data engineering</h3>
-                    <ul>
-                        <li>Apache Spark (Spark SQL, Structured Streaming), PySpark</li>
-                        <li>Kafka, Kafka Connect</li>
-                        <li>Airflow</li>
-                        <li>Hadoop (HDFS, Hive, Sqoop)</li>
-                        <li>SSIS, Informatica IICS</li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <h3>Cloud &amp; warehousing</h3>
-                    <ul>
-                        <li>Azure: Data Factory, Databricks, Synapse, Data Lake, Blob Storage</li>
-                        <li>AWS S3</li>
-                        <li>Snowflake</li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <h3>Programming &amp; Java</h3>
-                    <ul>
-                        <li>Python, Java, SQL, Scala</li>
-                        <li>Core Java 8+, Spring Boot, REST APIs</li>
-                        <li>JDBC, Hibernate/JPA</li>
-                        <li>JUnit, Mockito, Maven</li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <h3>Databases, BI &amp; tools</h3>
-                    <ul>
-                        <li>Oracle, SQL Server, MySQL</li>
-                        <li>Power BI, SSRS</li>
-                        <li>Git, Jenkins, Docker, JIRA</li>
-                    </ul>
+        <section id="skills" class="section">
+            <h2 class="section__label">Skills</h2>
+            <div class="skills" data-reveal>
+                <div class="skill"><h3>Data engineering</h3><ul class="tags"><li>Spark</li><li>PySpark</li><li>Structured Streaming</li><li>Kafka</li><li>Kafka Connect</li><li>Airflow</li><li>Hadoop</li><li>Hive</li><li>SSIS</li><li>Informatica IICS</li></ul></div>
+                <div class="skill"><h3>Cloud & warehousing</h3><ul class="tags"><li>Azure Data Factory</li><li>Databricks</li><li>Synapse</li><li>Data Lake</li><li>Blob Storage</li><li>AWS S3</li><li>Snowflake</li></ul></div>
+                <div class="skill"><h3>Programming & Java</h3><ul class="tags"><li>Python</li><li>Java</li><li>SQL</li><li>Scala</li><li>Spring Boot</li><li>REST APIs</li><li>JDBC</li><li>Hibernate/JPA</li><li>JUnit</li><li>Maven</li></ul></div>
+                <div class="skill"><h3>Databases, BI & tools</h3><ul class="tags"><li>Oracle</li><li>SQL Server</li><li>MySQL</li><li>Power BI</li><li>SSRS</li><li>Git</li><li>Jenkins</li><li>Docker</li><li>JIRA</li></ul></div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="cta" data-reveal>
+                <h2>Let's talk about your data.</h2>
+                <p>I'm open to data engineering roles and happy to chat about pipelines, Spark or Kafka.</p>
+                <div class="cta__actions">
+                    <a class="btn btn--primary" href="mailto:laxmisahithinagarapu@gmail.com">laxmisahithinagarapu@gmail.com</a>
+                    <a class="btn btn--ghost" href="tel:+12148698557">+1 (214) 869-8557</a>
                 </div>
             </div>
-            <div class="tech-cloud" aria-label="Technology keywords">
-                <span>AZURE</span><span>DATABRICKS</span><span>SPARK</span><span>KAFKA</span><span>AIRFLOW</span><span>SNOWFLAKE</span><span>JAVA</span><span>PYTHON</span><span>SQL</span><span>POWER BI</span>
-            </div>
-        </div>
-    </section>
+            <footer class="foot">
+                <span>© <span id="year"></span> Laxmi Sahithi Nagarapu</span>
+                <span>Last updated December 2026</span>
+            </footer>
+        </section>
+    </main>
+</div>
 
-    <section id="contact" class="section section--alt">
-        <div class="container">
-            <div class="section-kicker">04 — Contact</div><h2>Let's talk.</h2>
-            <p>I'm open to data engineering roles and happy to chat about pipelines, Spark or Kafka.</p>
-            <div class="card contact">
-                <div>
-                    <p class="muted">Email</p>
-                    <p><a href="mailto:laxmisahithinagarapu@gmail.com">laxmisahithinagarapu@gmail.com</a></p>
-                </div>
-                <div>
-                    <p class="muted">Phone</p>
-                    <p><a href="tel:+12148698557">+1 (214) 869-8557</a></p>
-                </div>
-                <div>
-                    <p class="muted">GitHub</p>
-                    <p><a href="https://github.com/LaxmiSahithiNagarapu" target="_blank" rel="noopener">View profile</a></p>
-                </div>
-                <div class="contact__actions">
-                    <a class="btn btn--primary" href="mailto:laxmisahithinagarapu@gmail.com">Send email</a>
-                    <a class="btn btn--ghost" href="tel:+12148698557">Call</a>
-                </div>
-            </div>
-            <p class="fineprint muted">© <span id="year"></span> Laxmi Sahithi Nagarapu. Data engineering portfolio.</p>
-        </div>
-    </section>
-</main>
-
-<footer class="site-footer">
-    <div class="container">
-        <span class="muted">Built with care for clean data.</span>
-    </div>
-</footer>
-
-    <button class="chat-launcher" type="button" aria-expanded="false" aria-controls="contact-chat" aria-label="Open contact assistant">
+<button class="chat-launcher" type="button" aria-expanded="false" aria-controls="contact-chat" aria-label="Open contact assistant">
     <span aria-hidden="true">💬</span>
     <span>Contact assistant</span>
 </button>
@@ -238,6 +233,6 @@
     </div>
 </section>
 
-<script src="script.js"></script>
-  </body>
+<script src="script.js?v=3"></script>
+</body>
 </html>
